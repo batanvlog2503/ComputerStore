@@ -1,7 +1,19 @@
 # PC Store
 # Please wait 1 minute while the website loads the data.
 
-🌐 **Live demo:** https://computer-store-u4zw.vercel.app/
+## 🌐 Live Demo
+
+| | Link |
+| --- | --- |
+| Frontend | https://pcstore-frontend.vercel.app/ |
+| Backend API | https://pcstore-4pes.onrender.com/ |
+
+### Test accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| User | tanden1357@gmail.com | Phamtan2503@ |
+| Admin | tantanai2503@gmail.com | 123456 |
 
 A full-stack e-commerce web application for selling laptops, PC components, and related computer products. PC Store provides a customer storefront (browse, cart, checkout, order tracking) and an admin panel (catalog, orders, users, vouchers, customer questions).
 
