@@ -14,7 +14,7 @@ import { AuthService } from './auth.service.js';
     PassportModule,
     // secret truyền lúc sign/verify (access và refresh dùng 2 secret khác nhau)
     JwtModule.register({}),
-    MongooseModule.forFeature([MODELS.RefreshToken, MODELS.Cart]),
+    MongooseModule.forFeature([MODELS.RefreshToken, MODELS.Cart, MODELS.User]),
   ],
   controllers: [AuthController],
   // JwtStrategy đăng ký chiến lược 'jwt' cho passport => JwtAuthGuard ở mọi module dùng được

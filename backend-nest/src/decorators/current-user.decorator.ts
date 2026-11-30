@@ -9,4 +9,7 @@ export const CurrentUser = createParamDecorator(
     const request = ctx.switchToHttp().getRequest<Request>();
     return request.user as AuthUser | undefined;
   },
+
+  // trả về req.user trong Express
+  //@CurrentUser() sẽ trả vể req.user
 );

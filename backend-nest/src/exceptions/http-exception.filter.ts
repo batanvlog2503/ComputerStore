@@ -64,6 +64,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
       if (exception instanceof Error && !(exception instanceof HttpException)) {
         message = exception.message || message;
       }
+    } else {
+      // Lỗi 4xx (401/403/404/400...): log mức warn để biết lý do FE bị từ chối
+      this.logger.warn(
+        `${request.method} ${request.originalUrl} -> ${status}: ${message}`,
+      );
     }
 
     response.status(status).json(ApiResponse.error(message, errors));

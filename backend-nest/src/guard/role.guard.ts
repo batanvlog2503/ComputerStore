@@ -19,7 +19,7 @@ export class RolesGuard implements CanActivate {
 
   canActivate(context: ExecutionContext): boolean {
     const requiredRoles = this.reflector.getAllAndOverride<UserRole[]>(
-      ROLES_KEY,
+      ROLES_KEY, // lấy role key ở roles.decorators
       [context.getHandler(), context.getClass()],
     );
 

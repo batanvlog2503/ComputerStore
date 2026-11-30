@@ -12,3 +12,5 @@ export class ParseObjectIdPipe implements PipeTransform<string, string> {
     return value;
   }
 }
+// ParseObjectIdPipe kiểm tra tham số id trên URL có đúng định dạng
+//  ObjectId của MongoDB hay không, trước khi request vào controller.

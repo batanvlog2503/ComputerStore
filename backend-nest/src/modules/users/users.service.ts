@@ -29,6 +29,10 @@ export class UsersService {
   }
 
   findByEmail(email: string) {
+
+    if(!email){
+      throw new NotFoundException("không tìm thấy Email")
+    }
     return this.userModel.findOne({ email: email?.toLowerCase().trim() });
   }
 

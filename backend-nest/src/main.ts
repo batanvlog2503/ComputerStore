@@ -2,6 +2,7 @@ import './dns.config.js'; // phải đứng đầu: cấu hình DNS trước khi
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { NextFunction, Request, Response } from 'express';
 import { AppModule } from './app.module.js';
 import { PUBLIC_DIR } from './common/upload/image-upload.options.js';
 import { AllExceptionsFilter } from './exceptions/http-exception.filter.js';
@@ -10,6 +11,18 @@ import { ValidationPipe } from './pipes/validation.pipe.js';
 // Tương đương src/index.js của Express
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // Log mọi request: METHOD url status thời gian (kể cả khi bị guard chặn)
+  const httpLogger = new Logger('HTTP');
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const start = Date.now();
+    res.on('finish', () => {
+      httpLogger.log(
+        `${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`,
+      );
+    });
+    next();
+  });
 
   app.useGlobalPipes(new ValidationPipe()); // = express-validator, nhưng khai báo bằng DTO
   app.useGlobalFilters(new AllExceptionsFilter()); // = middleware errorHandler
