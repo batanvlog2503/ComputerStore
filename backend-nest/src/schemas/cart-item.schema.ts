@@ -12,6 +12,8 @@ export class CartItem {
   cart_id: Types.ObjectId;
 
   @Prop({ type: SchemaTypes.ObjectId, ref: 'ProductVariant', required: true })
+  // Thể loại Product
+  
   variant_id: Types.ObjectId;
 
   @Prop({ default: 1, min: 1 })

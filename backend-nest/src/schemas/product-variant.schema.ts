@@ -61,10 +61,10 @@ export class ProductVariant {
   stock: number;
 
   @Prop({ type: String, enum: VariantStatus, default: VariantStatus.ACTIVE })
-  status: VariantStatus;
+  status: VariantStatus; // trạng thái của san phẩm này active, OUT_OF_STOCK, discontinued
 
   @Prop({ type: String, enum: UseCase, required: true })
-  use_case: UseCase;
+  use_case: UseCase; // thể loại của máy như gaming, notebook, ...
 }
 
 export type ProductVariantDocument = HydratedDocument<ProductVariant>;

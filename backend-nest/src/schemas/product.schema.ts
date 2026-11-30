@@ -40,13 +40,13 @@ export class Product {
   rating_avg: number;
 
   @Prop({ default: 0, min: 0 })
-  sold_count: number;
+  sold_count: number; // đã bán
 
   @Prop({ type: String, enum: UseCase, required: true })
   use_case: UseCase;
 
   @Prop({ type: String, enum: ProductStatus, default: ProductStatus.ACTIVE })
-  status: ProductStatus;
+  status: ProductStatus; // trạng thái sản phẩm, hidden, active
 
   @Prop({ default: '' })
   image_url: string;
@@ -59,7 +59,7 @@ export class Product {
   @Prop({ type: Date })
   deletedAt?: Date;
 
-  @Prop({ type: SchemaTypes.ObjectId })
+  @Prop({ type: SchemaTypes.ObjectId }) // lưu _id của người dùng
   deletedBy?: Types.ObjectId;
 
   created_at: Date;

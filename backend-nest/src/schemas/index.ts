@@ -25,8 +25,14 @@ import { UserVoucher, UserVoucherSchema } from './user-voucher.schema.js';
 import { Voucher, VoucherSchema } from './voucher.schema.js';
 import { Wishlist, WishlistSchema } from './wishlist.schema.js';
 
+
 // name phải trùng tên model cũ ('User', 'ProductVariant'...) vì populate/ref dùng tên này
+// MODELS là một object gom tất cả các Mongoose Schema của Project vào một chỗ 
+// orders.module.ts
+// dùng để forFeature() ở main.ts 
+// MongooseModule.forFeature([MODELS.Order, MODELS.OrderItem, MODELS.Cart, ...])
 export const MODELS = {
+  
   Address: { name: Address.name, schema: AddressSchema },
   Brand: { name: Brand.name, schema: BrandSchema },
   Cart: { name: Cart.name, schema: CartSchema },

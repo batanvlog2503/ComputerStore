@@ -15,7 +15,7 @@ export class Question {
 
   // pending -> (admin trả lời) approved | hidden
   @Prop({ type: String, enum: QuestionStatus, default: QuestionStatus.PENDING })
-  status: QuestionStatus;
+  status: QuestionStatus; // admin trả lời thì approved mặc dịnh là peding
 
   @Prop({ type: String, trim: true, default: null, maxlength: 1000 })
   admin_reply: string | null;

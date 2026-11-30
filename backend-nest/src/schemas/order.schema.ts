@@ -29,6 +29,7 @@ export class Order {
   @Prop({ required: true, unique: true, maxlength: 50 })
   order_code: string;
 
+  
   @Prop({ required: true, min: 0 })
   subtotal: number; // tổng theo giá gốc
 
@@ -36,29 +37,30 @@ export class Order {
   product_discount: number; // giảm do giá khuyến mãi của variant
 
   @Prop({ default: 0, min: 0 })
-  voucher_discount: number; // tổng giảm từ 2 voucher
+  voucher_discount: number; // tổng giảm từ 2 voucher (shipping và product)
 
   @Prop({ default: 0, min: 0 })
   shipping_fee: number;
 
   @Prop({ required: true, min: 0 })
-  total_amount: number;
+  total_amount: number; // tổng số tiền trả cuối cùng
 
   @Prop({ type: String, enum: OrderStatus, default: OrderStatus.PENDING })
-  status: OrderStatus;
+  status: OrderStatus; // trạng thái đơn
 
   @Prop({ type: String, enum: PaymentMethod, required: true })
-  payment_method: PaymentMethod;
+  payment_method: PaymentMethod; // code, bank
 
   @Prop({ type: String, enum: PaymentStatus, default: PaymentStatus.PENDING })
-  payment_status: PaymentStatus;
+  payment_status: PaymentStatus; // trạng thái thanh toán paid...
 
   @Prop({ type: String, default: null })
-  payment_reference: string | null;
+  payment_reference: string | null; // mã tham chiếu giao dịch từ cổng thanh toán
+
 
   @Prop({ type: Number, default: null })
   sepay_transaction_id: number | null;
-
+// id giao dịch bên sepay dùng để khớp với webhook
   @Prop({ type: Date, default: null })
   paid_at: Date | null;
 

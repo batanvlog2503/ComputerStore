@@ -5,6 +5,7 @@ import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
   collection: 'addresses',
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
 })
+// bản chất là dùng mongoose
 export class Address {
   @Prop({
     type: SchemaTypes.ObjectId,
@@ -38,3 +39,4 @@ export class Address {
 
 export type AddressDocument = HydratedDocument<Address>;
 export const AddressSchema = SchemaFactory.createForClass(Address);
+// Cái AddressSchema chính là model dùng 

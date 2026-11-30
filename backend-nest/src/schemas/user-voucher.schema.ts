@@ -19,8 +19,7 @@ export class UserVoucher {
     enum: UserVoucherStatus,
     default: UserVoucherStatus.AVAILABLE,
   })
-  status: UserVoucherStatus;
-
+  status: UserVoucherStatus; // available, used
   @Prop({ type: Date, default: null })
   used_at: Date | null;
 

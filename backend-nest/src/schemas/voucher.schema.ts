@@ -21,10 +21,10 @@ export class Voucher {
     required: true,
     default: VoucherType.PRODUCT,
   })
-  voucher_type: VoucherType;
+  voucher_type: VoucherType; // product hoặc shipping
 
   @Prop({ type: String, enum: DiscountType, required: true })
-  discount_type: DiscountType;
+  discount_type: DiscountType; // percent or fixed
 
   @Prop({
     required: true,
@@ -39,13 +39,13 @@ export class Voucher {
       message: 'Giảm phần trăm không được vượt quá 100%',
     },
   })
-  discount_value: number;
+  discount_value: number; // giá trị giảm ví dụ percent thì là 20%
 
   @Prop({ type: Number, default: null })
-  max_discount: number | null;
+  max_discount: number | null; // số tiền giảm max(chỉ áp dụng percent)
 
   @Prop({ default: 0, min: 0 })
-  min_order_value: number;
+  min_order_value: number; // đơn tối thiểu để sử dụng được voucher
 
   // số lượt còn lại có thể nhận
   @Prop({ default: 0, min: 0 })
@@ -58,7 +58,7 @@ export class Voucher {
   end_date: Date;
 
   @Prop({ type: String, enum: VoucherStatus, default: VoucherStatus.ACTIVE })
-  status: VoucherStatus;
+  status: VoucherStatus; //active, inactive, expired
 
   created_at: Date;
 }
