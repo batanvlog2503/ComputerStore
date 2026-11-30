@@ -35,6 +35,12 @@ npm run build && npm run start:prod   # production (node dist/main)
 > `docker run -d -p 27017:27017 mongo:7 --replSet rs0` rồi `docker exec <id> mongosh --eval "rs.initiate()"`,
 > và dùng `MONGO_URL=mongodb://127.0.0.1:27017/pcstore?replicaSet=rs0`.
 
+### Lỗi `querySrv ENOTFOUND _mongodb._tcp...mongodb.net`
+
+Mạng/router không tra được bản ghi SRV mà `mongodb+srv://` cần. `src/dns.config.ts` đã ép Node dùng DNS 8.8.8.8 và 1.1.1.1
+(đổi bằng `DNS_SERVERS` trong `.env`). Nếu vẫn lỗi: đổi DNS của Windows sang 8.8.8.8 / 1.1.1.1
+(Settings → Network & Internet → Wi-Fi/Ethernet → DNS server assignment → Manual), rồi chạy `ipconfig /flushdns`.
+
 ## 2. Trỏ FE React sang backend mới (không sửa code)
 
 FE gọi API qua biến `import.meta.env.VITE_APP_URL`, nên chỉ cần đổi biến môi trường:

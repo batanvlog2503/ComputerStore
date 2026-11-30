@@ -1,3 +1,4 @@
+import './dns.config.js'; // phải đứng đầu: cấu hình DNS trước khi kết nối MongoDB
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
